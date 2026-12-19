@@ -1,0 +1,10 @@
+flowchart TD
+    Buyer["Factory / Individual Buyer"]
+    Seller["Retailer"]
+    Buyer --> Web["React + Vite Frontend"]
+    Seller --> Web
+    Web <-->|"REST API + JWT"| API["Node.js / Express API"]
+    API <-->|"Mongoose"| DB[("MongoDB Atlas")]
+    API <-->|"Private HTTP + shared key"| OCR["Python FastAPI OCR Service"]
+    OCR --> Tess["Tesseract OCR"]
+    OCR --> Vision["NVIDIA / Gemini Vision AI"]

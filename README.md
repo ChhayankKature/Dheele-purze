@@ -123,18 +123,11 @@ Availability is based on **when a retailer last confirmed stock**, not a guarant
 
 An AI-assisted workflow designed to make inventory entry faster without giving AI control over the product catalogue.
 
-```mermaid
-flowchart TD
-    A["Retailer uploads stock-list photo"] --> B["Node API validates request"]
-    B --> C["Private OCR service"]
-    C --> D["Tesseract + vision AI"]
-    D --> E["Suggested stock rows"]
-    E --> F["Retailer reviews and corrects rows"]
-    F --> G{"Retailer confirms?"}
-    G -->|Yes| H["API validates catalogue matches"]
-    H --> I["Save inventory in MongoDB"]
-    G -->|No| J["No inventory changes saved"]
-```
+<p align="center">
+  <img src="docs/photo-stock-entry.png" alt="Photo Stock Entry flow: the retailer uploads a stock-list photo, the Node API validates the request, the private OCR service reads it with Tesseract and vision AI, and suggested stock rows are returned. The retailer reviews and corrects the rows and confirms. If confirmed, the API validates catalogue matches and saves inventory in MongoDB; if not, nothing is saved." width="420">
+</p>
+
+<sub>Diagram source: [docs/photo-stock-entry.mmd](docs/photo-stock-entry.mmd)</sub>
 
 **Human-in-the-loop:** OCR and vision AI suggest the rows, the retailer approves them, and catalogue validation prevents the system from assuming that similar parts are identical.
 
@@ -146,18 +139,11 @@ flowchart TD
 
 The project is organized into three modules: a React client, a Node.js API and a private Python OCR service.
 
-```mermaid
-flowchart TD
-    Buyer["Factory / Individual Buyer"]
-    Seller["Retailer"]
-    Buyer --> Web["React + Vite Frontend"]
-    Seller --> Web
-    Web <-->|"REST API + JWT"| API["Node.js / Express API"]
-    API <-->|"Mongoose"| DB[("MongoDB Atlas")]
-    API <-->|"Private HTTP + shared key"| OCR["Python FastAPI OCR Service"]
-    OCR --> Tess["Tesseract OCR"]
-    OCR --> Vision["NVIDIA / Gemini Vision AI"]
-```
+<p align="center">
+  <img src="docs/system-architecture.png" alt="System architecture: factory or individual buyers and retailers use the React and Vite frontend, which talks to the Node.js and Express API over REST with JWT. The API reads and writes MongoDB Atlas through Mongoose and calls the private Python FastAPI OCR service over private HTTP with a shared key. The OCR service uses Tesseract OCR and NVIDIA or Gemini vision AI." width="620">
+</p>
+
+<sub>Diagram source: [docs/system-architecture.mmd](docs/system-architecture.mmd)</sub>
 
 | Layer | Responsibility |
 | :--- | :--- |
@@ -193,6 +179,7 @@ The frontend communicates only with the Node API. Photo scans are forwarded to t
 │   └── API.md                    # Detailed API documentation
 ├── ocr-service/                  # Private Python OCR service
 │   └── SpareLink.Products.json   # Starter product catalogue
+├── docs/                         # Diagram images and their sources
 └── README.md                     # Project documentation
 ```
 

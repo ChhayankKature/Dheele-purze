@@ -1,0 +1,10 @@
+flowchart TD
+    A["Retailer uploads stock-list photo"] --> B["Node API validates request"]
+    B --> C["Private OCR service"]
+    C --> D["Tesseract + vision AI"]
+    D --> E["Suggested stock rows"]
+    E --> F["Retailer reviews and corrects rows"]
+    F --> G{"Retailer confirms?"}
+    G -->|Yes| H["API validates catalogue matches"]
+    H --> I["Save inventory in MongoDB"]
+    G -->|No| J["No inventory changes saved"]
